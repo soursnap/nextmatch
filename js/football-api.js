@@ -1,11 +1,9 @@
-'use strict';
-
 import { API_KEY } from './config.js';
 
 const BASE_URL = 'https://openfootapi.com/v1';
 
 // TODO: Докрутить эндпоинт, чтобы получать команды из других лиг
-async function fetchEPLTeams() {
+export async function fetchEPLTeams() {
   const response = await fetch(`${BASE_URL}/standings?competition=comp_premier_league_eng`, {
     headers: { Authorization: `Bearer ${API_KEY}` },
   });
@@ -41,7 +39,7 @@ function getCurrentSeason() {
 }
 
 //OPENFOOT API использует разные id одной и той же команды для получения матчей АПЛ и Еврокубков
-async function fetchTeamSchedule(teamId) {
+export async function fetchTeamSchedule(teamId) {
   const eurTeamId = teamId.slice(0, -3) + 'eur';
   const teamIds = [teamId, eurTeamId];
 
@@ -54,12 +52,4 @@ async function fetchTeamSchedule(teamId) {
     .sort((a, b) => new Date(a.kickoffAt) - new Date(b.kickoffAt));
 
   return allMatches;
-}
-
-function getLastFinishedMatch(teamSchedule) {
-  return teamSchedule.findLast((match) => match.status === 'finished');
-}
-
-function getNextMatch(teamSchedule) {
-  return teamSchedule.find((match) => match.status === 'scheduled');
 }
