@@ -1,12 +1,50 @@
+@font-face {
+  font-family: 'TeamTitle';
+  src: url('../assets/fonts/Radikal-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   background: #1a1a1a;
+  margin: 0;
 }
 
 main {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   height: 100vh;
+  gap: 40px;
+}
+
+#teams-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.team-card-button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 200px;
+  height: 240px;
+  background-color: #272727;
+  border: 1px solid white;
+  color: white;
+  border-radius: 20px;
+  font-family: 'TeamTitle', Arial, sans-serif;
+  font-size: 25px;
 }
 
 .input-container {
@@ -15,24 +53,24 @@ main {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-input {
+.input-container input {
   background: #1a1a1a;
   border: 2px solid #444;
   outline: none;
   font-size: 16px;
-  border-radius: 5px;
+  border-radius: 20px;
   padding: 14px 12px;
   width: 100%;
   transition: 0.4s;
   color: white;
 }
 
-input:focus {
+.input-container input:focus {
   border-color: #00f5ff;
   box-shadow: 0 0 15px #00f5ff;
 }
 
-label {
+.input-container label {
   position: absolute;
   left: 12px;
   top: 14px;
@@ -42,8 +80,8 @@ label {
   padding: 0 5px;
 }
 
-input:focus + label,
-input:not(:placeholder-shown) + label {
+.input-container input:focus + label,
+.input-container input:not(:placeholder-shown) + label {
   top: -8px;
   font-size: 16px;
   color: #00f5ff;
