@@ -15,10 +15,28 @@
 
     </header>
     <main>
-        <div id="teams-container"></div>
-        <div class="input-container">
-            <input id="team-search" type="text" placeholder="" required>
-            <label for="team-search">Team name...</label>
+        <div id="carousel-container">
+            <div id="teams-container"></div>
+        </div>
+        <div id="carousel-controls">
+            <button type="button" class="carousel-button" id="prev-button" aria-label="Previous team">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m14 16-4-4 4-4" />
+                </svg>
+            </button>
+            <div class="input-container">
+                <input id="team-search" type="text" placeholder="" required>
+                <label for="team-search">Team name...</label>
+            </div>
+            <button type="button" class="carousel-button" id="next-button" aria-label="Next team">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m10 8 4 4-4 4" />
+                </svg>
+            </button>
         </div>
     </main>
     <footer></footer>

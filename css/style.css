@@ -25,26 +25,57 @@ main {
   gap: 40px;
 }
 
-#teams-container {
+#carousel-container {
+  perspective: 1000px;
+}
+
+#carousel-controls {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 16px;
 }
 
+.carousel-button {
+  background-color: #1a1a1a;
+  border: none;
+  color: #444;
+}
+
+.carousel-button:hover {
+  color: #64bec8;
+}
+
+#teams-container {
+  position: relative;
+  transform-style: preserve-3d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 500px;
+  width: 1500px;
+  transform: translateZ(-1300px) rotateY(0deg);
+  transition: transform 0.3s ease-in-out;
+}
+
 .team-card-button {
+  position: absolute;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   width: 200px;
-  height: 240px;
-  background-color: #272727;
-  border: 1px solid white;
+  height: 300px;
+  background-color: inherit;
+  border: 2px solid #444;
   color: white;
   border-radius: 20px;
   font-family: 'TeamTitle', Arial, sans-serif;
-  font-size: 25px;
+  font-size: 20px;
+  box-shadow:
+    0 -1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 0 76px -10px #64bec8,
+    inset 0 0 5.6rem -10px #64bec8;
 }
 
 .input-container {
@@ -66,8 +97,8 @@ main {
 }
 
 .input-container input:focus {
-  border-color: #00f5ff;
-  box-shadow: 0 0 15px #00f5ff;
+  border-color: #64bec8;
+  box-shadow: 0 0 15px #64bec8;
 }
 
 .input-container label {
@@ -84,5 +115,5 @@ main {
 .input-container input:not(:placeholder-shown) + label {
   top: -8px;
   font-size: 16px;
-  color: #00f5ff;
+  color: #64bec8;
 }
